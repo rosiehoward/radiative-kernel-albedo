@@ -6,6 +6,6 @@ Uses satellite climatologies of Earth's shortwave radiation budget from CERES EB
 
 Downloadable here: https://ceres.larc.nasa.gov/data/
 
-Code extracts relevant CERES EBAF data for Manitoba flux sites and nearby croplands and calculates K_ISO.
+Code extracts relevant CERES EBAF data for Manitoba flux sites and nearby croplands and calculates K_ISO for Mar 2000 - Sept 2025.
 
 Written by Rosie Howard (26 March 2026)

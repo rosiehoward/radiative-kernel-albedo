@@ -5,12 +5,12 @@
 
 %% load data
 clear;
-fpath = '/Users/rosie/Documents/Micromet/Wetland_SurfaceCooling/RadiativeKernels_Albedo';
+fpath = '/Users/rosie/Documents/Micromet/Wetland_SurfaceCooling/RadiativeKernels_Albedo/data';
 addpath(genpath(fpath));
 
 
 % global files with TOA and SFC info
-filename = 'CERES_EBAF_Ed4.2.1_200003-202509.nc';
+filename = 'CERES_EBAF_Ed4.2.1_200003-202509.nc';           % CERES EBAF global data Mar 2000 - Sept 2025
 % filename1 = 'CERES_EBAF_Ed4.2.1_Subset_200003-201412.nc';    % CERES EBAF global data Mar 2000 - Dec 2014
 % filename2 = 'CERES_EBAF_Ed4.2.1_Subset_201501-202509.nc';    % CERES EBAF global data Jan 2015 - Sept 2025
 % pick file
@@ -224,7 +224,6 @@ T_CON = SW_dn_SFC_CON./SW_dn_TOA_CON;
 
 T_ALL = cat(1,T_Young,T_Hogg,T_OHM,T_ORG,T_CON);
 
-
 % Surface albedo
 alb_Young = SW_up_SFC_Young./SW_dn_SFC_Young;
 alb_Hogg = SW_up_SFC_Hogg./SW_dn_SFC_Hogg;
@@ -269,7 +268,45 @@ SW_up_TOA_sfc_contribution_alb_ALL = K_ISO_alb_ALL.*sfc_alb;
 
 %% write data to CSV file
 
+outpath = '/Users/rosie/Documents/Micromet/Wetland_SurfaceCooling/RadiativeKernels_Albedo/output';
+outfilename = 'radiative-kernel-MB-sites.csv';
 
+% contruct datetime array:
+startDate = datetime(2000, 3, 15);      % March 2000            
+endDate = datetime(2025, 9, 15);        % September 2025
+
+allDates = startDate:calmonths(1):endDate;
+
+% output array:
+% isotropic kernel, TOA downwelling shortwave, TOA upwelling shortwave, 
+% SFC downwelling shortwave, SFC upwelling shortwave, clearness index, 
+% surface albedo, reflectance coefficient, absorption coefficient
+
+headers = {'Date','K_ISO_alb_Young','K_ISO_alb_Hogg','K_ISO_alb_OHM','K_ISO_alb_ORG','K_ISO_alb_CON'...
+           'SW_dn_TOA_Young','SW_dn_TOA_Hogg','SW_dn_TOA_OHM','SW_dn_TOA_ORG','SW_dn_TOA_CON'...
+           'SW_up_TOA_Young','SW_up_TOA_Hogg','SW_up_TOA_OHM','SW_up_TOA_ORG','SW_up_TOA_CON'...
+           'SW_dn_SFC_Young','SW_dn_SFC_Hogg','SW_dn_SFC_OHM','SW_dn_SFC_ORG','SW_dn_SFC_CON'...
+           'SW_up_SFC_Young','SW_up_SFC_Hogg','SW_up_SFC_OHM','SW_up_SFC_ORG','SW_up_SFC_CON'...
+           'T_Young','T_Hogg','T_OHM','T_ORG','T_CON'...
+           'alb_Young','alb_Hogg','alb_OHM','alb_ORG','alb_CON'...
+           'r_Young','r_Hogg','r_OHM','r_ORG','r_CON'...
+           'a_Young','a_Hogg','a_OHM','a_ORG','a_CON'... 
+           };
+
+T = table(allDates',...
+            K_ISO_alb_Young',K_ISO_alb_Hogg',K_ISO_alb_OHM',K_ISO_alb_ORG',K_ISO_alb_CON',...
+            SW_dn_TOA_Young',SW_dn_TOA_Hogg',SW_dn_TOA_OHM',SW_dn_TOA_ORG',SW_dn_TOA_CON',...
+            SW_up_TOA_Young',SW_up_TOA_Hogg',SW_up_TOA_OHM',SW_up_TOA_ORG',SW_up_TOA_CON',...
+            SW_dn_SFC_Young',SW_dn_SFC_Hogg',SW_dn_SFC_OHM',SW_dn_SFC_ORG',SW_dn_SFC_CON',...
+            SW_up_SFC_Young',SW_up_SFC_Hogg',SW_up_SFC_OHM',SW_up_SFC_ORG',SW_up_SFC_CON',...
+            T_Young',T_Hogg',T_OHM',T_ORG',T_CON',...
+            alb_Young',alb_Hogg',alb_OHM',alb_ORG',alb_CON',...
+            r_Young',r_Hogg',r_OHM',r_ORG',r_CON',...
+            a_Young',a_Hogg',a_OHM',a_ORG',a_CON',...
+            'VariableNames', headers);
+
+% write table to file
+writetable(T, fullfile(outpath,outfilename));
 
 
 %% plot output
