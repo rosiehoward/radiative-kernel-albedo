@@ -9,10 +9,21 @@ fpath = '/Users/rosie/Documents/Micromet/Wetland_SurfaceCooling/RadiativeKernels
 addpath(genpath(fpath));
 
 
-% global files with TOA and SFC info
-filename = 'CERES_EBAF_Ed4.2.1_200003-202509.nc';           % CERES EBAF global data Mar 2000 - Sept 2025
+% global files with TOA and SFC info( 1x1° res, monthly)
+% First used cdo utility in terminal to merge two netcdf files into one:
+% 'cdo mergetime CERES_EBAF_Ed4.2.1_Subset_200003-201412.nc CERES_EBAF_Ed4.2.1_Subset_201501-202512.nc CERES_EBAF_Ed4.2.1_200003-202509.nc'
+
+filename = 'CERES_EBAF_Ed4.2.1_200003-202512.nc';           % CERES EBAF global data Mar 2000 - Sept 2025   
+
+%==============================================================================================
+% *** DO NOT USE ***
+% *** This data has errors (see email from larc-ceres-help@mail.nasa.gov dated 7 April 2026 ***
+% filename = 'CERES_EBAF_Ed4.2.1_200003-202509_OLD.nc';           % CERES EBAF global data Mar 2000 - Sept 2025   
 % filename1 = 'CERES_EBAF_Ed4.2.1_Subset_200003-201412.nc';    % CERES EBAF global data Mar 2000 - Dec 2014
 % filename2 = 'CERES_EBAF_Ed4.2.1_Subset_201501-202509.nc';    % CERES EBAF global data Jan 2015 - Sept 2025
+%==============================================================================================
+
+
 % pick file
 % filename = filename1;
 
@@ -273,7 +284,7 @@ outfilename = 'radiative-kernel-MB-sites.csv';
 
 % contruct datetime array:
 startDate = datetime(2000, 3, 15);      % March 2000            
-endDate = datetime(2025, 9, 15);        % September 2025
+endDate = datetime(2025,12, 15);        % December 2025
 
 allDates = startDate:calmonths(1):endDate;
 
